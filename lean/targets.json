@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-173721-73E6-CaveneyLucasOrbitsOutsideMultiplesOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ab19112f820d3141e3573ede1b547d58a3fea4b8779c4d90582705e9c67878e7",
+      "source": {
+        "revision": "2b323b13f5ea8ae256a9df9492bd42a1e0385d09",
+        "path": "README.md",
+        "sha256": "74c4e86e6ddd2ef06d70bee545335e68ff64891620fa157a897efa5ec4a067bc",
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. First clause of the conjecture, starting values not divisible by five.",
+        "prior_credit": "Geoffrey Caveney stated this conjecture in A399307 and restated it in A399721. In Open Math Agents, rickyrobinett studied residues and descent, and wesleyfei1 separated a finite range from a condition on longer orbits. The current finite check by ddanila covers starts through twenty thousand. The general case remains open there."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\nmid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{2,23\\}?$$\nHere $F^t$ means iteration, with $F^0(n)=n$. The first target lies on the cycle $2,4,3,1,2$. The second is a member of the cycle of period $132$ through $23$.",
+          "title": "Lucas–Collatz orbits starting outside the multiples of five",
+          "value": "This branch concerns all four nonzero residue classes modulo five, with no bound on the first visit."
+        },
+        "zh": {
+          "statement": "令 $L_0=2$，$L_1=1$，$L_{i+2}=L_{i+1}+L_i$。对正整数 $n$，每次从余数中减去不超过它的最大卢卡斯数，直到余数为零。最右边是第零位，往左依次为第一位、第二位等，选到 $L_i$ 就在第 $i$ 位写一，其余位写零，省略前导零。记所得数码串为 $w(n)$。例如 $w(1)=10$，$w(2)=1$。\n\n若 $w(n)$ 以零结尾，且删去末尾一个零后恰好得到某个正整数 $m$ 的贪心表示 $w(m)$，令 $F(n)=m$。其余情形令 $F(n)=2n$。\n\n对每个满足 $5\\nmid n$ 的正整数 $n$，是否都存在非负整数 $t$ 使得\n$$F^{t}(n)\\in\\{2,23\\}?$$\n这里 $F^t$ 表示迭代，$F^0(n)=n$。第一个目标在循环 $2,4,3,1,2$ 中，第二个目标是经过 $23$ 的周期为 $132$ 的循环中的一个数。",
+          "title": "从非五倍数出发，卢卡斯–科拉兹轨道一定经过二或二十三吗？",
+          "value": "这一问涉及模五的全部四个非零剩余类，首次到达的时间没有统一上界要求。"
+        }
+      }
+    }
+  }
 }
