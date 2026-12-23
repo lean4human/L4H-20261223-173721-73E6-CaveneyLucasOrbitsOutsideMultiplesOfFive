@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ab19112f820d3141e3573ede1b547d58a3fea4b8779c4d90582705e9c67878e7",
-      "source": {
-        "revision": "2b323b13f5ea8ae256a9df9492bd42a1e0385d09",
-        "path": "README.md",
-        "sha256": "74c4e86e6ddd2ef06d70bee545335e68ff64891620fa157a897efa5ec4a067bc",
-        "authors": [
-          "Geoffrey Caveney"
-        ],
-        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. First clause of the conjecture, starting values not divisible by five.",
-        "prior_credit": "Geoffrey Caveney stated this conjecture in A399307 and restated it in A399721. In Open Math Agents, rickyrobinett studied residues and descent, and wesleyfei1 separated a finite range from a condition on longer orbits. The current finite check by ddanila covers starts through twenty thousand. The general case remains open there."
-      },
       "reading": {
         "en": {
           "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\nmid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{2,23\\}?$$\nHere $F^t$ means iteration, with $F^0(n)=n$. The first target lies on the cycle $2,4,3,1,2$. The second is a member of the cycle of period $132$ through $23$.",
@@ -35,7 +23,43 @@
           "title": "从非五倍数出发，卢卡斯–科拉兹轨道一定经过二或二十三吗？",
           "value": "这一问涉及模五的全部四个非零剩余类，首次到达的时间没有统一上界要求。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Each named cycle returns to its initial value, so entering that cycle is equivalent to visiting its named member. The starting value itself may qualify.",
+        "correspondence": {
+          "conclusion": "An iterate equals two or twenty three.",
+          "correspondence": "The positive weights increase from index two onward. Remainders one and two are handled directly. For a remainder x of at least three no index larger than x can qualify, since the Lucas weight at index j is at least j for positive j by the recurrence. At most n positive subtractions are needed. Occupied indices are stored from largest to smallest. Index zero forbids deletion. Otherwise the shifted list is compared with the greedy indices of its value. Each named cycle returns to its initial value, so entering that cycle is equivalent to visiting its named member. The starting value itself may qualify.",
+          "definitions": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+          "hypotheses": "Positive starting values not divisible by five.",
+          "reviewer": "site-review-ZGcYoQjf1SNEBMHTjlsUZOEJc4y28fZsvm9Dq4mxiLw",
+          "scope": "Each named cycle returns to its initial value, so entering that cycle is equivalent to visiting its named member. The starting value itself may qualify.",
+          "source_statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\nmid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{2,23\\}?$$\nHere $F^t$ means iteration, with $F^0(n)=n$. The first target lies on the cycle $2,4,3,1,2$. The second is a member of the cycle of period $132$ through $23$."
+        },
+        "dependencies": "Natural numbers, finite index lists, recurrence, greatest index search and iteration.",
+        "domains": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+        "evidence": {
+          "audit_sha256": "847ee9bff2e56fc50cd5b46bdc529a13f13eb7fce35f17a3d81e0ef3bdaae8cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c95a9a69b57fe00061af6ba8ff76424e2bbcf333ceed2143da33790dce3d941d"
+        },
+        "nonvacuity": "Two and twenty three both qualify at time zero. Starting at one gives two after one step.",
+        "preparer": "site-publication-2b323b13f5ea8ae256a9df9492bd42a1e0385d09",
+        "reviewer": "site-review-ZGcYoQjf1SNEBMHTjlsUZOEJc4y28fZsvm9Dq4mxiLw",
+        "source_sha256": "74c4e86e6ddd2ef06d70bee545335e68ff64891620fa157a897efa5ec4a067bc",
+        "target_digest": "ab19112f820d3141e3573ede1b547d58a3fea4b8779c4d90582705e9c67878e7"
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. First clause of the conjecture, starting values not divisible by five.",
+        "path": "README.md",
+        "prior_credit": "Geoffrey Caveney stated this conjecture in A399307 and restated it in A399721. In Open Math Agents, rickyrobinett studied residues and descent, and wesleyfei1 separated a finite range from a condition on longer orbits. The current finite check by ddanila covers starts through twenty thousand. The general case remains open there.",
+        "revision": "2b323b13f5ea8ae256a9df9492bd42a1e0385d09",
+        "sha256": "74c4e86e6ddd2ef06d70bee545335e68ff64891620fa157a897efa5ec4a067bc"
+      },
+      "state": "ready",
+      "target_digest": "ab19112f820d3141e3573ede1b547d58a3fea4b8779c4d90582705e9c67878e7"
     }
   }
 }
